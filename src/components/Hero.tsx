@@ -34,15 +34,16 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, headerSlot }) => {
         <div className="lg:col-span-7 flex flex-col justify-center">
           {/* Main Title */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5.5xl font-black text-white tracking-tight leading-tight sm:leading-[1.15] mb-5">
-            South India&apos;s Premier Trade &amp; Sourcing Company
+            SOURCING ACROSS INDIA.
             <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent block mt-1">
-              Export Solutions
+              DELIVERING ACROSS THE GLOBE
             </span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base md:text-lg text-slate-200/90 font-normal leading-relaxed mb-7 max-w-2xl">
-            Seamless sourcing, cold-chain assurance &amp; container trade — from Pattukkottai and South India to global destination ports.
+            Seamless Sourcing, Cold-Chain Assurance &amp; Flexible Shipping Arrangements.
+            <span className="block mt-1 text-slate-300/80">Based in Pattukkottai, Tamil Nadu</span>
           </p>
 
           {/* Call to Actions with Shimmer */}
