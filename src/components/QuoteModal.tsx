@@ -195,6 +195,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     onChange={(e) => setCommodity(e.target.value)}
                     className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white"
                   >
+                    {!PRODUCTS.some((p) => p.name === commodity) &&
+                      commodity !== 'Custom Coconut / Agro Sourcing Contract' && (
+                        <option value={commodity}>{commodity}</option>
+                      )}
                     {PRODUCTS.map((p) => (
                       <option key={p.id} value={p.name}>
                         {p.name}

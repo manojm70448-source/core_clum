@@ -196,3 +196,13 @@ body {
     width: 100% !important;
   }
 }
+
+/* Hide horizontal scrollbar on chip rows (Products page filter bar) */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Slow zoom-out on category page hero image */
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+/* Category page hero fills the screen below the fixed header (44px mobile / 80px sm+) */
+.category-hero { min-height: calc(100vh - 44px); min-height: calc(100svh - 44px); }
+@media (min-width: 640px) { .category-hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); } }

@@ -40,7 +40,10 @@ export default function HomePage() {
             <Hero onNavigate={handleNavigate} />
 
             {/* 2. Core Trade Categories Grid */}
-            <TradeCategories onNavigate={handleNavigate} />
+            <TradeCategories
+              onNavigate={handleNavigate}
+              onSelectCategory={(id) => handleNavigate(id === 'all' ? 'products' : `products/${id}`)}
+            />
 
             {/* 3. End-to-End Trade Journey Timeline */}
             <TimelineJourney />
@@ -69,6 +72,15 @@ export default function HomePage() {
 
         {currentPage === 'products' && (
           <ProductsView onNavigate={handleNavigate} />
+        )}
+
+        {/* Separate page per product category, e.g. "products/spices" */}
+        {currentPage.startsWith('products/') && (
+          <ProductsView
+            key={currentPage}
+            onNavigate={handleNavigate}
+            categoryId={currentPage.slice('products/'.length)}
+          />
         )}
 
         {currentPage === 'contact' && (

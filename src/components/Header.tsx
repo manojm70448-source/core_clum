@@ -62,7 +62,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Center: Desktop Navigation Bar */}
         <nav className="hidden md:flex items-center gap-1 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/70 shadow-inner">
           {navItems.map((item) => {
-            const isActive = currentPage === item.path;
+            const isActive = currentPage === item.path || currentPage.startsWith(`${item.path}/`);
             return (
               <button
                 key={item.path}
@@ -136,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-2xl px-4 py-5 shadow-2xl animate-fadeIn">
           <div className="space-y-1.5 mb-4">
             {navItems.map((item) => {
-              const isActive = currentPage === item.path;
+              const isActive = currentPage === item.path || currentPage.startsWith(`${item.path}/`);
               return (
                 <button
                   key={item.path}

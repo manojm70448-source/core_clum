@@ -14,12 +14,15 @@ import { Card3D } from './Card3D';
 
 interface TradeCategoriesProps {
   onNavigate: (page: string) => void;
+  /** When provided (Products page), cards filter the catalogue instead of navigating. */
+  onSelectCategory?: (categoryId: string) => void;
 }
 
-export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) => {
+export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, onSelectCategory }) => {
   const categories = [
     {
       id: 1,
+      categoryId: 'vegetables',
       title: 'Fresh Produce',
       description: 'Farm-fresh bulk vegetables, shallots, drumsticks, and root crops from trusted South Indian grower networks.',
       icon: Leaf,
@@ -29,6 +32,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
     },
     {
       id: 2,
+      categoryId: 'spices',
       title: 'Spices & Plantation Crops',
       description: 'Premium Guntur chillies, turmeric, Malabar black pepper, and matured coconut products directly from origin.',
       icon: Flame,
@@ -38,6 +42,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
     },
     {
       id: 3,
+      categoryId: 'fruits',
       title: 'Export Grade Fruits',
       description: 'Calibrated Cavendish G9 bananas, mangoes, and pomegranates packed under strict cold-chain protocols.',
       icon: Apple,
@@ -47,6 +52,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
     },
     {
       id: 4,
+      categoryId: 'processed',
       title: 'Processed & Value-Added',
       description: 'Ready-to-trade seedless tamarind slabs, coconut copra, coir pith blocks, and virgin cold-pressed oils.',
       icon: Package,
@@ -56,6 +62,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
     },
     {
       id: 5,
+      categoryId: 'industrial',
       title: 'Industrial & Commercial',
       description: 'Bulk agricultural supplies, contract farming allocations, and commercial container shipments.',
       icon: Factory,
@@ -88,7 +95,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
             return (
               <Card3D key={cat.id} maxTilt={8} perspective={900} className="h-full">
                 <div
-                  onClick={() => onNavigate(cat.path)}
+                  onClick={() => (onSelectCategory ? onSelectCategory(cat.categoryId) : onNavigate(cat.path))}
                   className="cursor-pointer rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-md hover:shadow-2xl hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between h-full group"
                 >
                   <div>
@@ -138,7 +145,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate }) 
         <div className="flex justify-center mt-14 sm:mt-16">
           <button
             className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-700/20 hover:scale-105 active:scale-95 transition-all duration-300 shimmer-sweep"
-            onClick={() => onNavigate('products')}
+            onClick={() => (onSelectCategory ? onSelectCategory('all') : onNavigate('products'))}
           >
             <span>View All Export Products</span>
             <ArrowRight className="w-4 h-4" />
