@@ -14,7 +14,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, headerSlot }) => {
   const [activeTab, setActiveTab] = useState<'globe' | 'metrics'>('globe');
 
   return (
-    <section className="relative overflow-hidden bg-slate-950 min-h-[92vh] flex items-center pt-28 sm:pt-32 pb-16">
+    <section className="hero-section relative overflow-hidden bg-slate-950 min-h-[92vh] flex items-center pt-28 sm:pt-32 pb-16">
       {headerSlot}
 
       {/* Hero Background Banner with subtle zoom */}

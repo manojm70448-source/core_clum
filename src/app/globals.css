@@ -2710,5 +2710,5 @@ select {
 /* Slow zoom-out on category page hero image */
 @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
 /* Category page hero fills the screen below the fixed header (44px mobile / 80px sm+) */
-.category-hero { min-height: calc(100vh - 44px); min-height: calc(100svh - 44px); }
-@media (min-width: 640px) { .category-hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); } }
+.category-hero { min-height: 100vh; min-height: 100svh; }
+

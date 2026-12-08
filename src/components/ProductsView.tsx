@@ -240,7 +240,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
   };
 
   return (
-    <div className="pt-11 sm:pt-20 bg-white">
+    <div className="bg-white">
       {isCategoryPage ? (
         /* ---------------- Category page hero (full-screen, centred) ---------------- */
         <div className="relative overflow-hidden bg-slate-950 text-white category-hero flex items-center justify-center">
@@ -253,7 +253,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
           <div className="absolute inset-0 bg-slate-950/55" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(2,6,23,0.25)_0%,_rgba(2,6,23,0.75)_100%)]" />
 
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 text-center">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/25 text-white/90 text-[11px] font-bold uppercase tracking-wider backdrop-blur mb-5">
               {countFor(activeCategory)} Export Products
             </span>
@@ -287,7 +287,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-emerald-950/70" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18)_0%,_transparent_60%)]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pt-40 sm:pb-24">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4">
             Product Catalogue
           </span>
