@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { TRADE_CORRIDORS, CONTACT_INFO } from '@/data/shipyonData';
+import { TRADE_CORRIDORS, CONTACT_INFO } from '@/data/siteData';
 import { Globe, Ship, Clock, CheckCircle2, ArrowRight, Anchor, Navigation } from 'lucide-react';
 
 interface GlobalReachProps {

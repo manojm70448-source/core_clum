@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { MapPin, Phone, Facebook, Instagram, Linkedin, MessageCircle } from 'lucide-react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 
 interface FooterProps {
   onNavigate: (page: string) => void;

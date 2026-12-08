@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { pathFor } from '@/lib/siteNav';
 import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 
 interface HeaderProps {
   currentPage: string;
@@ -64,17 +66,18 @@ export const Header: React.FC<HeaderProps> = ({
           {navItems.map((item) => {
             const isActive = currentPage === item.path || currentPage.startsWith(`${item.path}/`);
             return (
-              <button
+              <Link
                 key={item.path}
-                onClick={() => onNavigate(item.path)}
-                className={`relative px-4 py-2 rounded-full text-xs lg:text-sm font-bold transition-all duration-200 ${
+                href={pathFor(item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative inline-block px-4 py-2 rounded-full text-xs lg:text-sm font-bold transition-all duration-200 ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-md shadow-emerald-700/20'
                     : 'text-slate-600 hover:text-emerald-800 hover:bg-white/60'
                 }`}
               >
                 {item.name}
-              </button>
+              </Link>
             );
           })}
         </nav>
@@ -138,9 +141,11 @@ export const Header: React.FC<HeaderProps> = ({
             {navItems.map((item) => {
               const isActive = currentPage === item.path || currentPage.startsWith(`${item.path}/`);
               return (
-                <button
+                <Link
                   key={item.path}
-                  onClick={() => handleNavClick(item.path)}
+                  href={pathFor(item.path)}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`w-full flex items-center justify-between py-3 px-4 rounded-xl text-sm font-bold transition-all ${
                     isActive
                       ? 'bg-emerald-50 text-emerald-800 font-extrabold border border-emerald-200'
@@ -151,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span className="w-2 h-2 rounded-full bg-emerald-600" />
                   )}
-                </button>
+                </Link>
               );
             })}
           </div>

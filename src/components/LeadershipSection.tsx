@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 
 export const LeadershipSection: React.FC = () => {
   const leaders = [

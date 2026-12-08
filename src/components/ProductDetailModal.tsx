@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { X, Check, MapPin, Package, Thermometer, Clock, ShieldCheck, MessageCircle, ArrowRight } from 'lucide-react';
-import { ProductItem, CONTACT_INFO } from '@/data/shipyonData';
+import { ProductItem, CONTACT_INFO, CATEGORIES } from '@/data/siteData';
 
 interface ProductDetailModalProps {
   product: ProductItem | null;
@@ -18,7 +18,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   if (!product) return null;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello Shipyon Team, I am interested in importing "${product.name}" (Origin: ${product.origin}). Please provide current FOB/CIF rates and container availability.`
+    `Hello CORE & CULM Team, I am interested in importing "${product.name}" (Origin: ${product.origin}). Please provide current FOB/CIF rates and container availability.`
   );
 
   return (
@@ -48,7 +48,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="absolute bottom-4 left-6 right-6 text-white">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500 text-slate-950">
-                {product.category.toUpperCase()}
+                {CATEGORIES.find((c) => c.id === product.category)?.name ?? product.category}
               </span>
               <span className="flex items-center gap-1 text-xs text-slate-300 font-medium">
                 <MapPin className="w-3.5 h-3.5 text-brand-400" />

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { PROCESS_STEPS } from '@/data/shipyonData';
+import { PROCESS_STEPS } from '@/data/siteData';
 import { Trees, CheckCircle2, Snowflake, Ship, ShieldCheck } from 'lucide-react';
 import { Card3D } from './Card3D';
 

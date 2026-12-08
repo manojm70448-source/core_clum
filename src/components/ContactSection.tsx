@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 import { InquiryLogItem } from './InquiryLogViewer';
 import { MessageCircle } from 'lucide-react';
 
@@ -249,7 +249,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         </div>
       </div>
 
-      {/* Exact Animated Success Modal matching Shipyon.in */}
+      {/* Animated success modal */}
       {showSuccessModal && (
         <div className="success-modal-backdrop-overlay">
           <div className="success-modal-card-window">
@@ -283,7 +283,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         </div>
       )}
 
-      {/* Dock Terminal Cards Canvas (3 Terminals matching Shipyon.in with Core & Culm Credentials) */}
+      {/* Dock terminal cards (3 terminals with Core & Culm credentials) */}
       <div className="contact-bottom-section">
         <div className="node-terminal-canvas">
           {/* Laser Rail */}

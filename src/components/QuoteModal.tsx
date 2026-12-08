@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { X, Send, MessageCircle, CheckCircle, Ship, ShieldCheck, AlertCircle, Database } from 'lucide-react';
-import { PRODUCTS, CONTACT_INFO } from '@/data/shipyonData';
+import { PRODUCTS, CONTACT_INFO } from '@/data/siteData';
 import { InquiryLogItem } from './InquiryLogViewer';
 
 interface QuoteModalProps {

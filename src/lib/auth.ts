@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 const ADMIN_SECRET = process.env.ADMIN_SECRET || 'core_and_culm_admin_secret_key_2026';
-const COOKIE_NAME = 'shipyon_admin_session';
+const COOKIE_NAME = 'coreandculm_admin_session';
 
 export function isDefaultAdminPassword(): boolean {
   return !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD === 'admin123';

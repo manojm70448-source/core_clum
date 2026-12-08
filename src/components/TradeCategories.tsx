@@ -6,11 +6,15 @@ import {
   Flame,
   Apple,
   Package,
-  Factory,
-  Users,
+  Wheat,
+  Droplets,
+  Egg,
+  Sprout,
+  Sparkles,
   ArrowRight,
 } from 'lucide-react';
 import { Card3D } from './Card3D';
+import { CATALOG } from '@/data/siteData';
 
 interface TradeCategoriesProps {
   onNavigate: (page: string) => void;
@@ -20,57 +24,20 @@ interface TradeCategoriesProps {
 
 export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, onSelectCategory }) => {
   const categories = [
-    {
-      id: 1,
-      categoryId: 'vegetables',
-      title: 'Fresh Produce',
-      description: 'Farm-fresh bulk vegetables, shallots, drumsticks, and root crops from trusted South Indian grower networks.',
-      icon: Leaf,
-      users: '245+ MT',
-      color: '#059669',
-      path: 'products',
-    },
-    {
-      id: 2,
-      categoryId: 'spices',
-      title: 'Spices & Plantation Crops',
-      description: 'Premium Guntur chillies, turmeric, Malabar black pepper, and matured coconut products directly from origin.',
-      icon: Flame,
-      users: '189+ MT',
-      color: '#d97706',
-      path: 'products',
-    },
-    {
-      id: 3,
-      categoryId: 'fruits',
-      title: 'Export Grade Fruits',
-      description: 'Calibrated Cavendish G9 bananas, mangoes, and pomegranates packed under strict cold-chain protocols.',
-      icon: Apple,
-      users: '312+ MT',
-      color: '#ea580c',
-      path: 'products',
-    },
-    {
-      id: 4,
-      categoryId: 'processed',
-      title: 'Processed & Value-Added',
-      description: 'Ready-to-trade seedless tamarind slabs, coconut copra, coir pith blocks, and virgin cold-pressed oils.',
-      icon: Package,
-      users: '156+ MT',
-      color: '#0284c7',
-      path: 'products',
-    },
-    {
-      id: 5,
-      categoryId: 'industrial',
-      title: 'Industrial & Commercial',
-      description: 'Bulk agricultural supplies, contract farming allocations, and commercial container shipments.',
-      icon: Factory,
-      users: '203+ MT',
-      color: '#7c3aed',
-      path: 'products',
-    },
-  ];
+    { categoryId: 'vegetables', title: 'Farm Fresh Vegetables', description: 'Onions, shallots, drumsticks, tomatoes and root crops from trusted South Indian grower networks.', icon: Leaf, color: '#059669' },
+    { categoryId: 'fruits', title: 'Premium Fresh Fruits', description: 'Calibrated Cavendish bananas, mangoes, pomegranates and seasonal fruits packed under cold-chain protocols.', icon: Apple, color: '#ea580c' },
+    { categoryId: 'grains', title: 'Rice & Grains', description: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus wheat and maize for bulk trade.', icon: Wheat, color: '#ca8a04' },
+    { categoryId: 'spices', title: 'Spices & Plantation Products', description: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea and coffee.', icon: Flame, color: '#d97706' },
+    { categoryId: 'coconut', title: 'Coconut Products', description: 'Semi-husked and tender coconuts, copra, virgin and edible coconut oil from Pattukkottai.', icon: Droplets, color: '#0d9488' },
+    { categoryId: 'poultry', title: 'Poultry Products', description: 'Graded table eggs and country eggs from Namakkal, tray-packed for domestic and export markets.', icon: Egg, color: '#e11d48' },
+    { categoryId: 'cocopeat', title: 'Coco Peat', description: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai and Pollachi.', icon: Sprout, color: '#7c3aed' },
+    { categoryId: 'bamboo-salt', title: 'Bamboo Salt', description: 'Traditionally roasted bamboo salt in crystal and fine powder forms for retail and bulk buyers.', icon: Sparkles, color: '#0284c7' },
+  ].map((c, i) => ({
+    ...c,
+    id: i + 1,
+    path: 'products',
+    count: CATALOG.filter((p) => p.category === c.categoryId).length,
+  }));
 
   return (
     <section className="relative overflow-hidden py-20 sm:py-28 bg-slate-50/60">
@@ -88,7 +55,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, on
         </div>
 
         {/* Categories Grid - Balanced Equal Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-stretch">
           {categories.map((cat) => {
             const Icon = cat.icon;
 
@@ -112,8 +79,8 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, on
                       </div>
 
                       <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
-                        <Users className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>{cat.users}</span>
+                        <Package className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>{cat.count} Products</span>
                       </div>
                     </div>
 

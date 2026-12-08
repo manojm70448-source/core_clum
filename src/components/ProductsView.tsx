@@ -6,7 +6,6 @@ import {
   Flame,
   Apple,
   Package,
-  Factory,
   MapPin,
   Search,
   ShoppingCart,
@@ -18,11 +17,11 @@ import {
   LayoutGrid,
   Wheat,
   Coffee,
-  Nut,
   Carrot,
   Sprout,
   Droplets,
-  Hammer,
+  Egg,
+  Sparkles,
 } from 'lucide-react';
 import { TradeCategories } from './TradeCategories';
 import { TimelineJourney } from './TimelineJourney';
@@ -36,7 +35,8 @@ import {
   PRODUCTS,
   CatalogItem,
   ProductItem,
-} from '@/data/shipyonData';
+  categorySlug,
+} from '@/data/siteData';
 
 interface ProductsViewProps {
   onNavigate: (page: string) => void;
@@ -46,45 +46,56 @@ interface ProductsViewProps {
 
 /* Visual identity per category (matches TradeCategories colours) */
 const CATEGORY_META: Record<string, { label: string; icon: React.ElementType; color: string }> = {
-  vegetables: { label: 'Fresh Produce', icon: Leaf, color: '#059669' },
+  vegetables: { label: 'Farm Fresh Vegetables', icon: Leaf, color: '#059669' },
+  fruits: { label: 'Premium Fresh Fruits', icon: Apple, color: '#ea580c' },
+  grains: { label: 'Rice & Grains', icon: Wheat, color: '#ca8a04' },
   spices: { label: 'Spices & Plantation', icon: Flame, color: '#d97706' },
-  fruits: { label: 'Fruits & Nuts', icon: Apple, color: '#ea580c' },
-  processed: { label: 'Processed & Value-Added', icon: Package, color: '#0284c7' },
-  industrial: { label: 'Industrial & Coir', icon: Factory, color: '#7c3aed' },
+  coconut: { label: 'Coconut Products', icon: Droplets, color: '#0d9488' },
+  poultry: { label: 'Poultry Products', icon: Egg, color: '#e11d48' },
+  cocopeat: { label: 'Coco Peat', icon: Sprout, color: '#7c3aed' },
+  'bamboo-salt': { label: 'Bamboo Salt', icon: Sparkles, color: '#0284c7' },
 };
 
 /* Category page hero: [white word(s), green word(s)] + description */
 const HERO_TITLES: Record<string, [string, string]> = {
   all: ['Our', 'Products'],
-  vegetables: ['Fresh', 'Produce'],
-  spices: ['Premium', 'Spices'],
-  fruits: ['Fresh', 'Fruits'],
-  processed: ['Value-Added', 'Foods'],
-  industrial: ['Coir &', 'Industrial'],
+  vegetables: ['Farm Fresh', 'Vegetables'],
+  fruits: ['Premium Fresh', 'Fruits'],
+  grains: ['Rice &', 'Grains'],
+  spices: ['Spices &', 'Plantation'],
+  coconut: ['Coconut', 'Products'],
+  poultry: ['Poultry', 'Products'],
+  cocopeat: ['Coco', 'Peat'],
+  'bamboo-salt': ['Bamboo', 'Salt'],
 };
 
 const HERO_COPY: Record<string, string> = {
-  all: 'Our complete export range \u2014 fresh produce, spices, fruits, value-added foods and coir \u2014 sourced across India and graded to export standards.',
-  vegetables: 'CORE & CULM sources fresh vegetables, coconuts and root crops directly from trusted farmers across Tamil Nadu and South India, with grading, cold-chain handling and export-ready packing.',
-  spices: 'We source premium spices, plantation crops and grains from India\u2019s finest growing regions. Every lot is cleaned, tested and packed to meet international buyer standards.',
-  fruits: 'We select high-quality fruits and nuts from verified orchards and farms. Our grading, cold-chain packing and quality checks keep every shipment fresh for markets in India and abroad.',
-  processed: 'Ready-to-trade processed foods \u2014 seedless tamarind, virgin coconut oil, spice powders and more \u2014 made from South Indian produce and packed to your specification.',
-  industrial: 'Washed coco peat, coir fibre and geotextiles from the coconut belts of Pattukkottai and Pollachi, plus bulk commercial supplies sourced to order.',
+  all: 'Our complete export range \u2014 vegetables, fruits, rice, spices, coconut products, poultry, coco peat and bamboo salt \u2014 sourced across India and graded to export standards.',
+  vegetables: 'CORE & CULM sources farm-fresh vegetables and root crops directly from trusted farmers across Tamil Nadu and South India, with grading, cold-chain handling and export-ready packing.',
+  fruits: 'We select premium fresh fruits from verified orchards and farms. Our grading, cold-chain packing and quality checks keep every shipment fresh for markets in India and abroad.',
+  grains: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus milling wheat and maize \u2014 cleaned, graded and packed to buyer specification.',
+  spices: 'We source premium whole spices, spice powders and plantation crops from India\u2019s finest growing regions. Every lot is cleaned, tested and packed to meet international buyer standards.',
+  coconut: 'Coconuts, copra and coconut oil from the coconut heartland of Pattukkottai \u2014 sourced directly from grove farmers and packed for domestic and export markets.',
+  poultry: 'Clean, graded table eggs and country eggs from Namakkal\u2019s poultry belt, tray-packed and shipped with temperature control.',
+  cocopeat: 'Triple-washed, low-EC coco peat blocks and grow bags from the coconut belts of Pattukkottai and Pollachi for horticulture buyers worldwide.',
+  'bamboo-salt': 'Traditionally roasted bamboo salt in crystal and fine powder forms, packed for retail, wellness and bulk buyers.',
 };
 
 /* Icon for the image-less product tile, per sub-section */
 const GROUP_ICONS: Record<string, React.ElementType> = {
   'Bulk Vegetables': Leaf,
   'Roots & Tubers': Carrot,
-  'Coconut Products': Sprout,
-  'Chillies & Spices': Flame,
-  'Tea & Coffee': Coffee,
-  'Rice & Grains': Wheat,
   'Fresh Fruits': Apple,
-  'Dry Fruits & Nuts': Nut,
-  'Value-Added Foods': Droplets,
-  'Coir & Growing Media': Sprout,
-  'Commercial Supplies': Hammer,
+  Rice: Wheat,
+  Grains: Wheat,
+  'Whole Spices': Flame,
+  'Spice Powders': Flame,
+  'Tea & Coffee': Coffee,
+  'Coconut Products': Sprout,
+  'Coconut Oil': Droplets,
+  Eggs: Egg,
+  'Coco Peat': Sprout,
+  'Bamboo Salt': Sparkles,
 };
 
 const SOURCING_REGIONS = new Set(
@@ -198,7 +209,7 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
   const openCategory = (id: string) => {
     setPickerOpen(false);
     setQuery('');
-    onNavigate(`products/${id}`);
+    onNavigate(`products/${categorySlug(id)}`);
   };
 
   const filtered = useMemo(() => {

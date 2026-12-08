@@ -3,7 +3,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://coreandculm.com'),
-  title: "CORE & CULM™ – Nature's Strength. Global Reach.",
+  title: {
+    default: "CORE & CULM™ – Nature's Strength. Global Reach.",
+    template: '%s | CORE & CULM™',
+  },
   description:
     'CORE & CULM connects trusted South Indian producers to global markets. Export-grade semi-husked coconuts, shallots, world-class spices, fresh drumsticks, and coir products. Proprietor & Exporter: Prabhakaran. Pattukkottai, Tamil Nadu.',
   keywords: [

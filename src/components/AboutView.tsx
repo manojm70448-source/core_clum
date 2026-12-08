@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 import {
   Compass,
   Target,

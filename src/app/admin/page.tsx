@@ -23,7 +23,7 @@ import {
   X,
   FileText
 } from 'lucide-react';
-import { CONTACT_INFO } from '@/data/shipyonData';
+import { CONTACT_INFO } from '@/data/siteData';
 
 interface InquiryRecord {
   id: string;

@@ -24,7 +24,7 @@ const items = [
     icon: Box,
     title: 'Multi-Category Trade',
     stat: '6',
-    description: 'From fresh produce and spices to processed goods and industrial commodities — all under one roof.',
+    description: 'From vegetables, fruits, rice and spices to coconut products, poultry, coco peat and bamboo salt — all under one roof.',
   },
   {
     id: 4,

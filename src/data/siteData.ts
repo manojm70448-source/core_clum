@@ -31,43 +31,67 @@ export interface CategoryInfo {
 export const CATEGORIES: CategoryInfo[] = [
   {
     id: 'vegetables',
-    name: 'Fresh Produce & Vegetables',
-    shortDesc: 'Farm-fresh bulk vegetables, shallots, drumsticks, coconuts & root crops harvested daily across Tamil Nadu.',
+    name: 'Farm Fresh Vegetables',
+    shortDesc: 'Farm-fresh onions, shallots, drumsticks, tomatoes & root crops harvested daily across Tamil Nadu and South India.',
     bannerImage: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
     iconName: 'Carrot',
-    itemCount: 6,
-  },
-  {
-    id: 'spices',
-    name: 'Spices & Plantation Crops',
-    shortDesc: 'World-renowned Guntur chilies, Malabar pepper, Salem turmeric & Alleppey cardamom directly from plantations.',
-    bannerImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
-    iconName: 'Flame',
-    itemCount: 6,
+    itemCount: 0,
   },
   {
     id: 'fruits',
-    name: 'Fresh Fruits & Perishables',
-    shortDesc: 'Cold-chain protected Cavendish bananas, Alphonso/Banganapalli mangoes & calibrated pomegranates.',
+    name: 'Premium Fresh Fruits',
+    shortDesc: 'Cold-chain protected Cavendish bananas, Alphonso/Banganapalli mangoes, pomegranates & seasonal fruits.',
     bannerImage: 'https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=800&q=80',
     iconName: 'Apple',
-    itemCount: 3,
+    itemCount: 0,
   },
   {
-    id: 'processed',
-    name: 'Processed & Value-Added Goods',
-    shortDesc: 'Dehydrated vegetables, seedless tamarind slabs, cold-pressed virgin coconut oil and spice oleoresins.',
-    bannerImage: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80',
-    iconName: 'Sparkles',
-    itemCount: 4,
+    id: 'grains',
+    name: 'Rice & Grains',
+    shortDesc: 'Ponni, Seeraga Samba, Sona Masoori & Basmati rice plus milling wheat and maize from India’s grain belts.',
+    bannerImage: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Wheat',
+    itemCount: 0,
   },
   {
-    id: 'industrial',
-    name: 'Industrial & Coir Supplies',
-    shortDesc: 'Pattukkottai & Pollachi washed low-EC coir pith blocks, coir geotextiles, erosion control nets & packaging.',
+    id: 'spices',
+    name: 'Spices & Plantation Products',
+    shortDesc: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea & coffee direct from origin.',
+    bannerImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Flame',
+    itemCount: 0,
+  },
+  {
+    id: 'coconut',
+    name: 'Coconut Products',
+    shortDesc: 'Semi-husked & tender coconuts, copra and cold-pressed coconut oil from the coconut heartland of Pattukkottai.',
+    bannerImage: 'https://images.unsplash.com/photo-1581375321224-79da6fd32f6e?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Sprout',
+    itemCount: 0,
+  },
+  {
+    id: 'poultry',
+    name: 'Poultry Products',
+    shortDesc: 'Clean, graded table eggs and poultry products from Namakkal, India’s egg capital.',
+    bannerImage: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Egg',
+    itemCount: 0,
+  },
+  {
+    id: 'cocopeat',
+    name: 'Coco Peat',
+    shortDesc: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai & Pollachi for global horticulture.',
     bannerImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
-    iconName: 'Boxes',
-    itemCount: 3,
+    iconName: 'Sprout',
+    itemCount: 0,
+  },
+  {
+    id: 'bamboo-salt',
+    name: 'Bamboo Salt',
+    shortDesc: 'Traditionally roasted bamboo salt in crystal and fine powder forms, packed for retail and bulk buyers.',
+    bannerImage: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Sparkles',
+    itemCount: 0,
   },
 ];
 
@@ -75,7 +99,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: 'coconuts',
     name: 'Semi-Husked Fresh Matured Coconuts',
-    category: 'vegetables',
+    category: 'coconut',
     tagline: 'High water volume and thick sweet copra from Pattukkottai & Pollachi groves',
     origin: 'Pattukkottai & Thanjavur Belt, Tamil Nadu',
     specs: {
@@ -202,7 +226,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: 'coir-pith',
     name: 'Low-EC Washed Coco Peat Blocks (5kg)',
-    category: 'industrial',
+    category: 'cocopeat',
     tagline: 'Premium horticultural growing medium from Pattukkottai & Pollachi',
     origin: 'Pattukkottai & Pollachi, Tamil Nadu',
     specs: {
@@ -238,7 +262,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: 'tamarind',
     name: 'Seedless Pressed Tamarind Slabs',
-    category: 'processed',
+    category: 'spices',
     tagline: 'Tangy culinary tamarind blocks & pure paste',
     origin: 'Dharmapuri & Krishnagiri, Tamil Nadu',
     specs: {
@@ -428,52 +452,31 @@ const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 export const CATALOG_GROUPS: Record<string, string> = {
   'Bulk Vegetables': 'Daily-harvested vegetables graded and packed for container dispatch',
   'Roots & Tubers': 'Long-keeping roots with strong aroma and storage life',
-  'Coconut Products': 'From the coconut heartland of Pattukkottai & Pollachi',
-  'Chillies & Spices': 'Whole spices from India’s finest growing belts',
-  'Tea & Coffee': 'Plantation crops from the Western Ghats and the Nilgiris',
-  'Rice & Grains': 'Staple grains from the Cauvery Delta and India’s heartland',
   'Fresh Fruits': 'Cold-chain protected fruits for domestic and global trade',
-  'Dry Fruits & Nuts': 'Graded, export-packed nuts and dried fruits',
-  'Value-Added Foods': 'Ready-to-trade processed and specialty products',
-  'Coir & Growing Media': 'Washed coir products from Pattukkottai & Pollachi',
-  'Commercial Supplies': 'Bulk industrial and commercial supply on request',
+  'Rice': 'Staple and aromatic rice from the Cauvery Delta and India’s rice belts',
+  'Grains': 'Milling and feed grains from India’s heartland',
+  'Whole Spices': 'Whole spices from India’s finest growing belts',
+  'Spice Powders': 'Cleaned, ground and packed spice powders and blends',
+  'Tea & Coffee': 'Plantation crops from the Western Ghats and the Nilgiris',
+  'Coconut Products': 'From the coconut heartland of Pattukkottai & Pollachi',
+  'Coconut Oil': 'Cold-pressed and traditional coconut oils',
+  'Eggs': 'Graded, tray-packed eggs from Namakkal’s poultry belt',
+  'Coco Peat': 'Washed coco peat products from Pattukkottai & Pollachi',
+  'Bamboo Salt': 'Traditionally roasted bamboo salt',
 };
 
 export const CATALOG: CatalogItem[] = [
-  // ---------------- Fresh Produce ----------------
+  // ---------------- Farm Fresh Vegetables ----------------
   { id: 'onions', name: 'Big Onions', category: 'vegetables', group: 'Bulk Vegetables', description: 'Firm, dry-skinned red onions with long shelf life, size-graded 45mm+ for GCC and SEA markets.', source: 'Nashik, Lasalgaon (MH)', image: u('photo-1508747703725-719777637510') },
   { id: 'shallots', name: 'Shallots (Small Onions)', category: 'vegetables', group: 'Bulk Vegetables', description: 'Pungent South Indian shallots, machine-graded and cured before reefer loading.', source: 'Dharapuram, Perambalur (TN)', image: u('photo-1620574387735-3624d75b2dbc'), detailId: 'shallots' },
   { id: 'potatoes', name: 'Potatoes', category: 'vegetables', group: 'Bulk Vegetables', description: 'Uniform-size table potatoes, ideal for frying, baking and food processing.', source: 'Agra (UP), Indore (MP)', image: u('photo-1518977676601-b53f82aba655') },
   { id: 'drumsticks', name: 'Moringa Drumsticks', category: 'vegetables', group: 'Bulk Vegetables', description: 'Tender, slender pods harvested at sunrise and pre-cooled for air dispatch.', source: 'Theni, Dindigul (TN)', detailId: 'drumsticks' },
   { id: 'tomatoes', name: 'Tomatoes', category: 'vegetables', group: 'Bulk Vegetables', description: 'Firm red tomatoes picked at breaker stage for culinary use and processing.', source: 'Krishnagiri (TN), Kolar (KA)', image: u('photo-1546094096-0df4bcaaa337') },
-  { id: 'eggs', name: 'Table Eggs', category: 'vegetables', group: 'Bulk Vegetables', description: 'Clean, unbroken brown and white shell eggs with firm whites, tray-packed for export.', source: 'Namakkal (TN)', image: u('photo-1582722872445-44dc5f7e3c8f') },
   { id: 'yam', name: 'Elephant Foot Yam', category: 'vegetables', group: 'Roots & Tubers', description: 'Dense, nutrient-rich corms with excellent keeping quality for long sea voyages.', source: 'Salem, Villupuram (TN)' },
   { id: 'ginger', name: 'Fresh Ginger', category: 'vegetables', group: 'Roots & Tubers', description: 'Aromatic, high-oil ginger rhizomes washed and air-dried before packing.', source: 'Wayanad (KL), Karnataka' },
   { id: 'garlic', name: 'Garlic', category: 'vegetables', group: 'Roots & Tubers', description: 'Well-cured garlic bulbs with intense flavour, graded by bulb diameter.', source: 'Mandsaur (MP), Rajasthan', image: u('photo-1540148426945-6cf22a6b2383') },
-  { id: 'coconuts', name: 'Semi-Husked Coconuts', category: 'vegetables', group: 'Coconut Products', description: 'Fully matured nuts with high water volume and thick copra, packed 25 per mesh bag.', source: 'Pattukkottai, Thanjavur (TN)', image: u('photo-1581375321224-79da6fd32f6e'), detailId: 'coconuts' },
-  { id: 'tender-coconut', name: 'Tender Coconut', category: 'vegetables', group: 'Coconut Products', description: 'Green tender nuts, trimmed and wrapped, for beverage and retail markets.', source: 'Pattukkottai, Pollachi (TN)' },
-  { id: 'copra', name: 'Copra (Dried Coconut)', category: 'vegetables', group: 'Coconut Products', description: 'Sun-dried milling and edible copra with low moisture and high oil content.', source: 'Pattukkottai, Kangeyam (TN)' },
 
-  // ---------------- Spices & Plantation ----------------
-  { id: 'red-chilli', name: 'Guntur Red Chilli', category: 'spices', group: 'Chillies & Spices', description: 'S4, Teja and Byadgi varieties, tested for heat units, colour value and aflatoxin.', source: 'Guntur (AP), Warangal (TG)', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=75', detailId: 'guntur-chilli' },
-  { id: 'green-chilli', name: 'Green Chilli', category: 'spices', group: 'Chillies & Spices', description: 'Crisp fresh green chillies with moderate heat, packed in ventilated cartons.', source: 'Guntur (AP), Salem (TN)' },
-  { id: 'black-pepper', name: 'Black Pepper', category: 'spices', group: 'Chillies & Spices', description: 'Malabar TGSEB bold peppercorns with high piperine and volatile oil.', source: 'Idukki, Wayanad (KL), Coorg (KA)', image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=75', detailId: 'black-pepper' },
-  { id: 'turmeric', name: 'Turmeric Fingers', category: 'spices', group: 'Chillies & Spices', description: 'Double-polished Erode and Salem fingers with 3.5%–5% curcumin.', source: 'Erode, Salem (TN)', detailId: 'turmeric' },
-  { id: 'cardamom', name: 'Green Cardamom', category: 'spices', group: 'Chillies & Spices', description: 'Alleppey Green Extra Bold 8mm+ pods, aroma-sealed in foil packs.', source: 'Idukki (KL), Bodinayakanur (TN)', detailId: 'cardamom' },
-  { id: 'coriander', name: 'Coriander Seeds', category: 'spices', group: 'Chillies & Spices', description: 'Machine-cleaned Eagle and Badami grade seeds with rich earthy aroma.', source: 'Rajasthan, Gujarat' },
-  { id: 'cumin', name: 'Cumin Seeds', category: 'spices', group: 'Chillies & Spices', description: 'Singapore and Europe quality cumin, 99% purity, sortex-cleaned.', source: 'Unjha (GJ), Rajasthan' },
-  { id: 'cloves', name: 'Cloves', category: 'spices', group: 'Chillies & Spices', description: 'Hand-picked, sun-dried cloves with high eugenol content.', source: 'Kerala, Kanyakumari (TN)' },
-  { id: 'coffee', name: 'Coffee Beans', category: 'spices', group: 'Tea & Coffee', description: 'Arabica and Robusta green beans from shade-grown high-altitude estates.', source: 'Chikmagalur, Coorg (KA)', image: u('photo-1509042239860-f550ce710b93') },
-  { id: 'tea', name: 'Tea', category: 'spices', group: 'Tea & Coffee', description: 'CTC and orthodox leaf tea with bright liquor and refreshing aroma.', source: 'Nilgiris (TN), Munnar (KL)', image: u('photo-1564890369478-c89ca6d9cde9') },
-  { id: 'ponni-rice', name: 'Ponni Rice', category: 'spices', group: 'Rice & Grains', description: 'Soft, light Cauvery Delta rice — the everyday staple of Tamil households worldwide.', source: 'Thanjavur, Pattukkottai (TN)', image: u('photo-1586201375761-83865001e31c') },
-  { id: 'seeraga-samba', name: 'Seeraga Samba Rice', category: 'spices', group: 'Rice & Grains', description: 'Small-grain aromatic rice prized for biryani and specialty cuisine.', source: 'Thanjavur, Tiruvarur (TN)' },
-  { id: 'sona-masoori', name: 'Sona Masoori Rice', category: 'spices', group: 'Rice & Grains', description: 'Lightweight, aromatic medium-grain rice for retail and restaurants.', source: 'Andhra Pradesh, Karnataka' },
-  { id: 'basmati', name: 'Basmati Rice', category: 'spices', group: 'Rice & Grains', description: 'Extra-long-grain 1121 and 1509 basmati with signature aroma.', source: 'Haryana, Punjab' },
-  { id: 'ir64', name: 'IR64 Parboiled Rice', category: 'spices', group: 'Rice & Grains', description: 'Economical long-grain parboiled rice for bulk trade and food programmes.', source: 'Andhra Pradesh, Tamil Nadu' },
-  { id: 'wheat', name: 'Wheat', category: 'spices', group: 'Rice & Grains', description: 'Milling-quality wheat for flour production and food processing.', source: 'Punjab, Madhya Pradesh', image: u('photo-1574323347407-f5e1ad6d020b') },
-  { id: 'maize', name: 'Maize / Corn', category: 'spices', group: 'Rice & Grains', description: 'Moisture-controlled yellow maize for food, feed and starch industries.', source: 'Karnataka, Andhra Pradesh' },
-
-  // ---------------- Fruits ----------------
+  // ---------------- Premium Fresh Fruits ----------------
   { id: 'bananas', name: 'Cavendish Bananas', category: 'fruits', group: 'Fresh Fruits', description: 'G9 Class 1 export bananas, foam-padded and shipped at +13.5°C.', source: 'Trichy, Theni (TN)', image: u('photo-1603833665858-e61d17a86224'), detailId: 'bananas' },
   { id: 'mango', name: 'Mangoes', category: 'fruits', group: 'Fresh Fruits', description: 'Banganapalli, Alphonso and Imam Pasand mangoes, hot-water treated.', source: 'Krishnagiri, Salem (TN), AP', image: u('photo-1553279768-865429fa0078') },
   { id: 'pomegranate', name: 'Pomegranate', category: 'fruits', group: 'Fresh Fruits', description: 'Bhagwa variety with deep red arils, calibrated by weight.', source: 'Solapur, Nashik (MH)', image: u('photo-1541344999736-83eca272f6fc') },
@@ -482,26 +485,69 @@ export const CATALOG: CatalogItem[] = [
   { id: 'papaya', name: 'Papaya', category: 'fruits', group: 'Fresh Fruits', description: 'Red Lady papayas harvested at colour break for longer shelf life.', source: 'Andhra Pradesh, Tamil Nadu', image: u('photo-1526318472351-c75fcf070305') },
   { id: 'pineapple', name: 'Pineapple', category: 'fruits', group: 'Fresh Fruits', description: 'Sweet Queen and Kew pineapples with uniform crowns.', source: 'Kerala, Assam', image: u('photo-1550258987-190a2d41a8ba') },
   { id: 'orange', name: 'Oranges', category: 'fruits', group: 'Fresh Fruits', description: 'Juicy Nagpur mandarins with bright peel colour.', source: 'Nagpur (MH)', image: u('photo-1547514701-42782101795e') },
-  { id: 'cashew', name: 'Cashew Nuts', category: 'fruits', group: 'Dry Fruits & Nuts', description: 'W180 to W320 whole kernels, vacuum-packed in nitrogen-flushed tins.', source: 'Panruti (TN), Kollam (KL)' },
-  { id: 'almonds', name: 'Almonds', category: 'fruits', group: 'Dry Fruits & Nuts', description: 'Graded almond kernels for retail, bakery and confectionery.', source: 'Kashmir, imported re-export', image: u('photo-1508061253366-f7da158b6d46') },
-  { id: 'raisins', name: 'Raisins', category: 'fruits', group: 'Dry Fruits & Nuts', description: 'Golden and black raisins, machine-cleaned and moisture-checked.', source: 'Nashik, Sangli (MH)' },
-  { id: 'dates', name: 'Dates', category: 'fruits', group: 'Dry Fruits & Nuts', description: 'Soft and semi-dry dates packed in retail and bulk cartons.', source: 'Kutch (GJ), Rajasthan' },
 
-  // ---------------- Processed & Value-Added ----------------
-  { id: 'tamarind', name: 'Seedless Tamarind', category: 'processed', group: 'Value-Added Foods', description: 'Deseeded, defibred tamarind pressed into vacuum-sealed slabs.', source: 'Dharmapuri, Krishnagiri (TN)', detailId: 'tamarind' },
-  { id: 'coconut-oil', name: 'Virgin Coconut Oil', category: 'processed', group: 'Value-Added Foods', description: 'Cold-pressed, unrefined oil from fresh coconut milk, in bottles or bulk drums.', source: 'Pattukkottai, Kangeyam (TN)' },
-  { id: 'moringa-powder', name: 'Moringa Leaf Powder', category: 'processed', group: 'Value-Added Foods', description: 'Shade-dried, finely milled moringa leaf powder rich in nutrients.', source: 'Theni, Madurai (TN)' },
-  { id: 'spice-powders', name: 'Spice Powders & Blends', category: 'processed', group: 'Value-Added Foods', description: 'Chilli, turmeric, coriander and masala blends, private label available.', source: 'Erode (TN), Kochi (KL)', image: u('photo-1615485500704-8e990f9900f7') },
-  { id: 'dehydrated', name: 'Dehydrated Vegetables', category: 'processed', group: 'Value-Added Foods', description: 'Onion, garlic and mixed vegetable flakes and powders for food processors.', source: 'Coimbatore (TN), Gujarat' },
-  { id: 'jaggery', name: 'Jaggery', category: 'processed', group: 'Value-Added Foods', description: 'Chemical-free cane jaggery blocks and powder, naturally processed.', source: 'Erode, Pattukkottai (TN)' },
+  // ---------------- Rice & Grains ----------------
+  { id: 'ponni-rice', name: 'Ponni Rice', category: 'grains', group: 'Rice', description: 'Soft, light Cauvery Delta rice — the everyday staple of Tamil households worldwide.', source: 'Thanjavur, Pattukkottai (TN)', image: u('photo-1586201375761-83865001e31c') },
+  { id: 'seeraga-samba', name: 'Seeraga Samba Rice', category: 'grains', group: 'Rice', description: 'Small-grain aromatic rice prized for biryani and specialty cuisine.', source: 'Thanjavur, Tiruvarur (TN)' },
+  { id: 'sona-masoori', name: 'Sona Masoori Rice', category: 'grains', group: 'Rice', description: 'Lightweight, aromatic medium-grain rice for retail and restaurants.', source: 'Andhra Pradesh, Karnataka' },
+  { id: 'basmati', name: 'Basmati Rice', category: 'grains', group: 'Rice', description: 'Extra-long-grain 1121 and 1509 basmati with signature aroma.', source: 'Haryana, Punjab' },
+  { id: 'ir64', name: 'IR64 Parboiled Rice', category: 'grains', group: 'Rice', description: 'Economical long-grain parboiled rice for bulk trade and food programmes.', source: 'Andhra Pradesh, Tamil Nadu' },
+  { id: 'wheat', name: 'Wheat', category: 'grains', group: 'Grains', description: 'Milling-quality wheat for flour production and food processing.', source: 'Punjab, Madhya Pradesh', image: u('photo-1574323347407-f5e1ad6d020b') },
+  { id: 'maize', name: 'Maize / Corn', category: 'grains', group: 'Grains', description: 'Moisture-controlled yellow maize for food, feed and starch industries.', source: 'Karnataka, Andhra Pradesh' },
 
-  // ---------------- Industrial & Coir ----------------
-  { id: 'coco-peat', name: 'Coco Peat Blocks', category: 'industrial', group: 'Coir & Growing Media', description: 'Triple-washed low-EC 5kg blocks, palletised for 40ft HC loading.', source: 'Pattukkottai, Pollachi (TN)', detailId: 'coir-pith' },
-  { id: 'grow-bags', name: 'Coco Grow Bags', category: 'industrial', group: 'Coir & Growing Media', description: 'Ready-to-plant UV-stabilised grow bags for greenhouse hydroponics.', source: 'Pattukkottai, Pollachi (TN)' },
-  { id: 'coir-fibre', name: 'Coir Fibre Bales', category: 'industrial', group: 'Coir & Growing Media', description: 'Brown mattress and bristle fibre, compressed into 100–130kg bales.', source: 'Pattukkottai, Pollachi (TN)' },
-  { id: 'geotextile', name: 'Coir Geotextiles', category: 'industrial', group: 'Coir & Growing Media', description: 'Woven erosion-control nets for slopes, riverbanks and road works.', source: 'Pollachi (TN), Alappuzha (KL)' },
-  { id: 'coir-mats', name: 'Coir Mats & Rope', category: 'industrial', group: 'Coir & Growing Media', description: 'Doormats, matting rolls and twisted coir rope for retail and industry.', source: 'Alappuzha (KL), Pollachi (TN)' },
-  { id: 'granite', name: 'Granite Slabs', category: 'industrial', group: 'Commercial Supplies', description: 'Black and coloured granite slabs and tiles, polished or flamed finish.', source: 'Krishnagiri (TN), Andhra Pradesh' },
-  { id: 'knitwear', name: 'Cotton Knitwear', category: 'industrial', group: 'Commercial Supplies', description: 'T-shirts, polos and basics from India’s knitwear capital, private label.', source: 'Tiruppur (TN)' },
-  { id: 'machinery', name: 'Agro & Processing Machinery', category: 'industrial', group: 'Commercial Supplies', description: 'Pumps, motors and small food-processing equipment sourced to spec.', source: 'Coimbatore (TN)' },
+  // ---------------- Spices & Plantation Products ----------------
+  { id: 'red-chilli', name: 'Guntur Red Chilli', category: 'spices', group: 'Whole Spices', description: 'S4, Teja and Byadgi varieties, tested for heat units, colour value and aflatoxin.', source: 'Guntur (AP), Warangal (TG)', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=75', detailId: 'guntur-chilli' },
+  { id: 'green-chilli', name: 'Green Chilli', category: 'spices', group: 'Whole Spices', description: 'Crisp fresh green chillies with moderate heat, packed in ventilated cartons.', source: 'Guntur (AP), Salem (TN)' },
+  { id: 'black-pepper', name: 'Black Pepper', category: 'spices', group: 'Whole Spices', description: 'Malabar TGSEB bold peppercorns with high piperine and volatile oil.', source: 'Idukki, Wayanad (KL), Coorg (KA)', image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=600&q=75', detailId: 'black-pepper' },
+  { id: 'turmeric', name: 'Turmeric Fingers', category: 'spices', group: 'Whole Spices', description: 'Double-polished Erode and Salem fingers with 3.5%–5% curcumin.', source: 'Erode, Salem (TN)', detailId: 'turmeric' },
+  { id: 'cardamom', name: 'Green Cardamom', category: 'spices', group: 'Whole Spices', description: 'Alleppey Green Extra Bold 8mm+ pods, aroma-sealed in foil packs.', source: 'Idukki (KL), Bodinayakanur (TN)', detailId: 'cardamom' },
+  { id: 'coriander', name: 'Coriander Seeds', category: 'spices', group: 'Whole Spices', description: 'Machine-cleaned Eagle and Badami grade seeds with rich earthy aroma.', source: 'Rajasthan, Gujarat' },
+  { id: 'cumin', name: 'Cumin Seeds', category: 'spices', group: 'Whole Spices', description: 'Singapore and Europe quality cumin, 99% purity, sortex-cleaned.', source: 'Unjha (GJ), Rajasthan' },
+  { id: 'cloves', name: 'Cloves', category: 'spices', group: 'Whole Spices', description: 'Hand-picked, sun-dried cloves with high eugenol content.', source: 'Kerala, Kanyakumari (TN)' },
+  { id: 'tamarind', name: 'Seedless Tamarind', category: 'spices', group: 'Whole Spices', description: 'Deseeded, defibred tamarind pressed into vacuum-sealed slabs.', source: 'Dharmapuri, Krishnagiri (TN)', detailId: 'tamarind' },
+  { id: 'chilli-powder', name: 'Red Chilli Powder', category: 'spices', group: 'Spice Powders', description: 'Finely ground Guntur chilli powder, graded by heat and colour value, steam-sterilised.', source: 'Guntur (AP)', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=75' },
+  { id: 'turmeric-powder', name: 'Turmeric Powder', category: 'spices', group: 'Spice Powders', description: 'High-curcumin Erode turmeric milled to a fine, bright-yellow powder with no added colour.', source: 'Erode, Salem (TN)' },
+  { id: 'coriander-powder', name: 'Coriander Powder', category: 'spices', group: 'Spice Powders', description: 'Freshly ground coriander seed powder with rich earthy aroma, packed in moisture-proof liners.', source: 'Rajasthan, Gujarat' },
+  { id: 'pepper-powder', name: 'Black Pepper Powder', category: 'spices', group: 'Spice Powders', description: 'Malabar black pepper ground to retail and industrial mesh sizes.', source: 'Idukki, Wayanad (KL)' },
+  { id: 'spice-powders', name: 'Masala Blends', category: 'spices', group: 'Spice Powders', description: 'Sambar, rasam, garam masala and custom spice blends, private label available.', source: 'Erode (TN), Kochi (KL)', image: u('photo-1615485500704-8e990f9900f7') },
+  { id: 'moringa-powder', name: 'Moringa Leaf Powder', category: 'spices', group: 'Spice Powders', description: 'Shade-dried, finely milled moringa leaf powder rich in nutrients.', source: 'Theni, Madurai (TN)' },
+  { id: 'coffee', name: 'Coffee Beans', category: 'spices', group: 'Tea & Coffee', description: 'Arabica and Robusta green beans from shade-grown high-altitude estates.', source: 'Chikmagalur, Coorg (KA)', image: u('photo-1509042239860-f550ce710b93') },
+  { id: 'tea', name: 'Tea', category: 'spices', group: 'Tea & Coffee', description: 'CTC and orthodox leaf tea with bright liquor and refreshing aroma.', source: 'Nilgiris (TN), Munnar (KL)', image: u('photo-1564890369478-c89ca6d9cde9') },
+
+  // ---------------- Coconut Products ----------------
+  { id: 'coconuts', name: 'Semi-Husked Coconuts', category: 'coconut', group: 'Coconut Products', description: 'Fully matured nuts with high water volume and thick copra, packed 25 per mesh bag.', source: 'Pattukkottai, Thanjavur (TN)', image: u('photo-1581375321224-79da6fd32f6e'), detailId: 'coconuts' },
+  { id: 'tender-coconut', name: 'Tender Coconut', category: 'coconut', group: 'Coconut Products', description: 'Green tender nuts, trimmed and wrapped, for beverage and retail markets.', source: 'Pattukkottai, Pollachi (TN)' },
+  { id: 'copra', name: 'Copra (Dried Coconut)', category: 'coconut', group: 'Coconut Products', description: 'Sun-dried milling and edible copra with low moisture and high oil content.', source: 'Pattukkottai, Kangeyam (TN)' },
+  { id: 'coconut-oil', name: 'Virgin Coconut Oil', category: 'coconut', group: 'Coconut Oil', description: 'Cold-pressed, unrefined oil from fresh coconut milk, in bottles or bulk drums.', source: 'Pattukkottai, Kangeyam (TN)' },
+  { id: 'coconut-oil-edible', name: 'Edible Coconut Oil', category: 'coconut', group: 'Coconut Oil', description: 'Traditional wood-pressed (chekku) and expeller-pressed coconut oil from sun-dried copra.', source: 'Pattukkottai, Kangeyam (TN)', image: u('photo-1474979266404-7eaacbcd87c5') },
+
+  // ---------------- Poultry Products ----------------
+  { id: 'eggs', name: 'Table Eggs', category: 'poultry', group: 'Eggs', description: 'Clean, unbroken brown and white shell eggs with firm whites, tray-packed for export.', source: 'Namakkal (TN)', image: u('photo-1582722872445-44dc5f7e3c8f') },
+  { id: 'country-eggs', name: 'Country Chicken Eggs', category: 'poultry', group: 'Eggs', description: 'Free-range country (nattu kozhi) eggs, hand-graded and tray-packed.', source: 'Namakkal, Pattukkottai (TN)' },
+
+  // ---------------- Coco Peat ----------------
+  { id: 'coco-peat', name: 'Coco Peat Blocks', category: 'cocopeat', group: 'Coco Peat', description: 'Triple-washed low-EC 5kg blocks, palletised for 40ft HC loading.', source: 'Pattukkottai, Pollachi (TN)', detailId: 'coir-pith' },
+  { id: 'grow-bags', name: 'Coco Grow Bags', category: 'cocopeat', group: 'Coco Peat', description: 'Ready-to-plant UV-stabilised grow bags for greenhouse hydroponics.', source: 'Pattukkottai, Pollachi (TN)' },
+
+  // ---------------- Bamboo Salt ----------------
+  { id: 'bamboo-salt-crystal', name: 'Bamboo Salt (Crystal)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Sea salt packed in bamboo and slow-roasted, available as crystals for retail and bulk.', source: 'Tamil Nadu' },
+  { id: 'bamboo-salt-powder', name: 'Bamboo Salt (Fine Powder)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Finely milled roasted bamboo salt for culinary and wellness use, in jars or bulk packs.', source: 'Tamil Nadu' },
 ];
+
+/* URL slugs for category pages: /products/<slug> */
+export const CATEGORY_SLUGS: Record<string, string> = {
+  vegetables: 'vegetables',
+  fruits: 'fruits',
+  grains: 'rice-grains',
+  spices: 'spices',
+  coconut: 'coconut-products',
+  poultry: 'poultry',
+  cocopeat: 'coco-peat',
+  'bamboo-salt': 'bamboo-salt',
+  all: 'all',
+};
+
+export const categorySlug = (id: string) => CATEGORY_SLUGS[id] ?? id;
+
+export const categoryIdFromSlug = (slug: string): string | undefined =>
+  Object.keys(CATEGORY_SLUGS).find((id) => CATEGORY_SLUGS[id] === slug);
