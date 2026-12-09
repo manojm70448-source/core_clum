@@ -24,7 +24,7 @@ interface TradeCategoriesProps {
 
 export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, onSelectCategory }) => {
   const categories = [
-    { categoryId: 'vegetables', video: '/assets/videos/vegetables.mp4', title: 'Farm Fresh Vegetables', description: 'Onions, shallots, drumsticks, tomatoes and root crops from trusted South Indian grower networks.', icon: Leaf, color: '#059669' },
+    { categoryId: 'vegetables', video: '/assets/videos/vegetables-fresh.mp4', title: 'Farm Fresh Vegetables', description: 'Onions, shallots, drumsticks, tomatoes and root crops from trusted South Indian grower networks.', icon: Leaf, color: '#059669' },
     { categoryId: 'fruits', video: '/assets/videos/fruits.mp4', title: 'Premium Fresh Fruits', description: 'Calibrated Cavendish bananas, mangoes, pomegranates and seasonal fruits packed under cold-chain protocols.', icon: Apple, color: '#ea580c' },
     { categoryId: 'grains', video: '/assets/videos/grains.mp4', title: 'Rice & Grains', description: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus wheat and maize for bulk trade.', icon: Wheat, color: '#ca8a04' },
     { categoryId: 'bamboo-salt', image: '/assets/bamboo-salt-crystal.jpg', title: 'Bamboo Salt', description: 'Traditionally roasted bamboo salt in crystal and fine powder forms for retail and bulk buyers.', icon: Sparkles, color: '#0284c7' },
@@ -32,6 +32,8 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, on
     { categoryId: 'poultry', video: '/assets/videos/poultry.mp4', title: 'Poultry Products', description: 'Graded table eggs and country eggs from Namakkal, tray-packed for domestic and export markets.', icon: Egg, color: '#e11d48' },
     { categoryId: 'cocopeat', video: '/assets/videos/cocopeat.mp4', title: 'Coco Peat', description: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai and Pollachi.', icon: Sprout, color: '#7c3aed' },
     { categoryId: 'spices', video: '/assets/videos/spices.mp4', title: 'Spices & Plantation Products', description: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea and coffee.', icon: Flame, color: '#d97706' },
+    { categoryId: 'natural-products', video: '/assets/videos/natural-products.mp4', title: 'Natural Products', description: 'Shade-dried moringa powder and traditional chemical-free jaggery from South Indian farms.', icon: Leaf, color: '#65a30d' },
+    { categoryId: 'processed-foods', video: '/assets/videos/processed-foods.mp4', title: 'Processed Foods', description: 'Seedless tamarind and dehydrated vegetables, cleaned, processed and packed to buyer specification.', icon: Package, color: '#9a3412' },
   ].map((c: { categoryId: string; title: string; description: string; icon: typeof Leaf; color: string; video?: string; image?: string }, i) => ({
     ...c,
     id: i + 1,

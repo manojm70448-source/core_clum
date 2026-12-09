@@ -31,8 +31,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
 
             <p className="footer-brand-narrative">
-              IMPORT AND EXPORTS
-              <span>Logistics Support | International and Domestic Supply</span>
+              AGRICULTURAL SOURCING
+              <span>Domestic &amp; International Supply</span>
             </p>
 
             <ul className="footer-contact-details">
@@ -127,28 +127,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h3 className="footer-col-header">Services</h3>
             <ul className="footer-link-stack">
               <li>
-                <button className="footer-text-link" onClick={() => onNavigate('products')}>
-                  Fresh Fruits Sourcing
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Agri Sourcing
                 </button>
               </li>
               <li>
-                <button className="footer-text-link" onClick={() => onNavigate('products')}>
-                  Organic Vegetables Import
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Quality Inspection
                 </button>
               </li>
               <li>
-                <button className="footer-text-link" onClick={() => onNavigate('products')}>
-                  Premium Spices Trade
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Processing &amp; Packing
                 </button>
               </li>
               <li>
-                <button className="footer-text-link" onClick={() => onNavigate('products')}>
-                  Grains &amp; Pulses Distribution
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Domestic Supply
                 </button>
               </li>
               <li>
-                <button className="footer-text-link" onClick={() => onNavigate('products')}>
-                  Bulk Procurement &amp; Logistics
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Freight Coordination
+                </button>
+              </li>
+              <li>
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  International Export
                 </button>
               </li>
             </ul>
@@ -160,22 +165,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="footer-link-stack">
               <li>
                 <button className="footer-text-link" onClick={() => onNavigate('services')}>
-                  Sourcing &amp; Supply Chain
+                  Custom Sourcing
                 </button>
               </li>
               <li>
                 <button className="footer-text-link" onClick={() => onNavigate('services')}>
-                  Custom Packaging &amp; Canning
+                  Buyer-Specific Specification
                 </button>
               </li>
               <li>
                 <button className="footer-text-link" onClick={() => onNavigate('services')}>
-                  Global Freight &amp; Customs
+                  Custom Packaging
                 </button>
               </li>
               <li>
                 <button className="footer-text-link" onClick={() => onNavigate('services')}>
-                  Warehousing &amp; Cold Chain
+                  Bulk Procurement
+                </button>
+              </li>
+              <li>
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  Private Label Supply
+                </button>
+              </li>
+              <li>
+                <button className="footer-text-link" onClick={() => onNavigate('services')}>
+                  End-to-End Export Support
                 </button>
               </li>
             </ul>

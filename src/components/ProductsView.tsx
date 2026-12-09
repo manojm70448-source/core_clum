@@ -54,6 +54,8 @@ const CATEGORY_META: Record<string, { label: string; icon: React.ElementType; co
   poultry: { label: 'Poultry Products', icon: Egg, color: '#e11d48' },
   cocopeat: { label: 'Coco Peat', icon: Sprout, color: '#7c3aed' },
   spices: { label: 'Spices & Plantation', icon: Flame, color: '#d97706' },
+  'natural-products': { label: 'Natural Products', icon: Leaf, color: '#65a30d' },
+  'processed-foods': { label: 'Processed Foods', icon: Package, color: '#9a3412' },
 };
 
 /* Category page hero: [white word(s), green word(s)] + description */
@@ -67,10 +69,12 @@ const HERO_TITLES: Record<string, [string, string]> = {
   poultry: ['Poultry', 'Products'],
   cocopeat: ['Coco', 'Peat'],
   'bamboo-salt': ['Bamboo', 'Salt'],
+  'natural-products': ['Natural', 'Products'],
+  'processed-foods': ['Processed', 'Foods'],
 };
 
 const HERO_COPY: Record<string, string> = {
-  all: 'Our complete export range \u2014 vegetables, fruits, rice, spices, coconut products, poultry, coco peat and bamboo salt \u2014 sourced across India and graded to export standards.',
+  all: 'Our complete export range \u2014 vegetables, fruits, rice, spices, coconut products, poultry, coco peat, bamboo salt, natural products and processed foods \u2014 sourced across India and graded to export standards.',
   vegetables: 'CORE & CULM sources farm-fresh vegetables and root crops directly from trusted farmers across Tamil Nadu and South India, with grading, cold-chain handling and export-ready packing.',
   fruits: 'We select premium fresh fruits from verified orchards and farms. Our grading, cold-chain packing and quality checks keep every shipment fresh for markets in India and abroad.',
   grains: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus milling wheat and maize \u2014 cleaned, graded and packed to buyer specification.',
@@ -79,6 +83,8 @@ const HERO_COPY: Record<string, string> = {
   poultry: 'Clean, graded table eggs and country eggs from Namakkal\u2019s poultry belt, tray-packed and shipped with temperature control.',
   cocopeat: 'Triple-washed, low-EC coco peat blocks and grow bags from the coconut belts of Pattukkottai and Pollachi for horticulture buyers worldwide.',
   'bamboo-salt': 'Traditionally roasted bamboo salt, available in crystal and fine powder forms with roasting options of up to 9 times. Available in retail, wellness, bulk and private-label packaging to meet diverse buyer requirements.',
+  'natural-products': 'Natural farm products like shade-dried moringa powder and traditional chemical-free jaggery, sourced directly from South Indian farmers and packed for domestic and export buyers.',
+  'processed-foods': 'Seedless tamarind and dehydrated vegetables, cleaned, processed and packed to buyer specification for food processors, distributors and retail markets.',
 };
 
 /* Icon for the image-less product tile, per sub-section */
@@ -96,6 +102,8 @@ const GROUP_ICONS: Record<string, React.ElementType> = {
   Eggs: Egg,
   'Coco Peat': Sprout,
   'Bamboo Salt': Sparkles,
+  'Natural Products': Leaf,
+  'Processed Foods': Package,
 };
 
 const SOURCING_REGIONS = new Set(
@@ -286,8 +294,8 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-emerald-950/70" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18)_0%,_transparent_60%)]" />
+        <div className="absolute " />
+        <div className="absolute" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 sm:pt-40 sm:pb-24">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4">

@@ -168,15 +168,15 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
       {/* Leadership Profile: Prabhakaran */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="p-6 sm:p-10 md:p-12 rounded-3xl bg-white border border-slate-200/90 shadow-xl flex flex-col md:flex-row items-center gap-8 md:gap-10 hover:shadow-2xl transition-all duration-300">
-          {/* Business Card Preview with 3D Tilt */}
-          <div className="w-full md:w-1/2">
+          {/* Owner Portrait with 3D Tilt */}
+          <div className="w-full sm:w-3/4 md:w-5/12">
             <Card3D maxTilt={10} perspective={800}>
-              <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100 bg-white aspect-[16/10] flex items-center justify-center">
+              <div className="rounded-2xl overflow-hidden shadow-md border border-slate-100 bg-white aspect-[4/5] flex items-center justify-center">
                 {!cardError ? (
                   <img
-                    src={CONTACT_INFO.images.businessCard}
-                    alt="Prabhakaran Business Card"
-                    className="w-full h-full object-contain p-2"
+                    src={CONTACT_INFO.images.ownerPhoto}
+                    alt={`${CONTACT_INFO.proprietor}, ${CONTACT_INFO.designation} of CORE & CULM`}
+                    className="w-full h-full object-cover object-top"
                     onError={() => setCardError(true)}
                   />
                 ) : (
@@ -192,11 +192,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
           </div>
 
           {/* Profile Details */}
-          <div className="w-full md:w-1/2 flex flex-col">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1">
-              <Award className="w-4 h-4 text-amber-500" />
-              <span>Leadership &amp; Founder</span>
-            </div>
+          <div className="w-full md:w-7/12 flex flex-col">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-1">
               {CONTACT_INFO.proprietor}
             </h2>

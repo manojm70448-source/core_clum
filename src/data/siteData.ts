@@ -93,6 +93,22 @@ export const CATEGORIES: CategoryInfo[] = [
     iconName: 'Flame',
     itemCount: 0,
   },
+  {
+    id: 'natural-products',
+    name: 'Natural Products',
+    shortDesc: 'Shade-dried moringa leaf powder and traditional chemical-free jaggery from South Indian farms.',
+    bannerImage: '/assets/natural-products.jpg',
+    iconName: 'Leaf',
+    itemCount: 0,
+  },
+  {
+    id: 'processed-foods',
+    name: 'Processed Foods',
+    shortDesc: 'Seedless tamarind and dehydrated vegetables, cleaned, processed and packed to buyer specification.',
+    bannerImage: '/assets/processed-foods.jpg',
+    iconName: 'Package',
+    itemCount: 0,
+  },
 ];
 
 export const PRODUCTS: ProductItem[] = [
@@ -262,7 +278,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: 'tamarind',
     name: 'Seedless Pressed Tamarind Slabs',
-    category: 'spices',
+    category: 'processed-foods',
     tagline: 'Tangy culinary tamarind blocks & pure paste',
     origin: 'Dharmapuri & Krishnagiri, Tamil Nadu',
     specs: {
@@ -418,6 +434,7 @@ export const CONTACT_INFO = {
   operatingPorts: ['Tuticorin Port (V.O. Chidambaranar)', 'Chennai Port', 'Cochin Port (Vallarpadam)', 'Tiruchirappalli / Chennai Air Cargo'],
   images: {
     businessCard: '/assets/business_card.png',
+    ownerPhoto: '/assets/owner-prabhakaran.jpg',
     brandBanner: '/assets/brand_banner.png',
     logoEmblem: '/assets/logo_emblem.png',
     logoIcon: '/assets/logo_icon.png',
@@ -463,6 +480,8 @@ export const CATALOG_GROUPS: Record<string, string> = {
   'Eggs': 'Graded, tray-packed eggs from Namakkal’s poultry belt',
   'Coco Peat': 'Washed coco peat products from Pattukkottai & Pollachi',
   'Bamboo Salt': 'Traditionally roasted bamboo salt',
+  'Natural Products': 'Natural, minimally processed farm products with no added chemicals',
+  'Processed Foods': 'Cleaned, processed and shelf-stable food products for bulk and retail buyers',
 };
 
 export const CATALOG: CatalogItem[] = [
@@ -504,13 +523,11 @@ export const CATALOG: CatalogItem[] = [
   { id: 'coriander', name: 'Coriander Seeds', category: 'spices', group: 'Whole Spices', description: 'Machine-cleaned Eagle and Badami grade seeds with rich earthy aroma.', source: 'Rajasthan, Gujarat' },
   { id: 'cumin', name: 'Cumin Seeds', category: 'spices', group: 'Whole Spices', description: 'Singapore and Europe quality cumin, 99% purity, sortex-cleaned.', source: 'Unjha (GJ), Rajasthan' },
   { id: 'cloves', name: 'Cloves', category: 'spices', group: 'Whole Spices', description: 'Hand-picked, sun-dried cloves with high eugenol content.', source: 'Kerala, Kanyakumari (TN)' },
-  { id: 'tamarind', name: 'Seedless Tamarind', category: 'spices', group: 'Whole Spices', description: 'Deseeded, defibred tamarind pressed into vacuum-sealed slabs.', source: 'Dharmapuri, Krishnagiri (TN)', detailId: 'tamarind' },
   { id: 'chilli-powder', name: 'Red Chilli Powder', category: 'spices', group: 'Spice Powders', description: 'Finely ground Guntur chilli powder, graded by heat and colour value, steam-sterilised.', source: 'Guntur (AP)', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=75' },
   { id: 'turmeric-powder', name: 'Turmeric Powder', category: 'spices', group: 'Spice Powders', description: 'High-curcumin Erode turmeric milled to a fine, bright-yellow powder with no added colour.', source: 'Erode, Salem (TN)' },
   { id: 'coriander-powder', name: 'Coriander Powder', category: 'spices', group: 'Spice Powders', description: 'Freshly ground coriander seed powder with rich earthy aroma, packed in moisture-proof liners.', source: 'Rajasthan, Gujarat' },
   { id: 'pepper-powder', name: 'Black Pepper Powder', category: 'spices', group: 'Spice Powders', description: 'Malabar black pepper ground to retail and industrial mesh sizes.', source: 'Idukki, Wayanad (KL)' },
   { id: 'spice-powders', name: 'Masala Blends', category: 'spices', group: 'Spice Powders', description: 'Sambar, rasam, garam masala and custom spice blends, private label available.', source: 'Erode (TN), Kochi (KL)', image: u('photo-1615485500704-8e990f9900f7') },
-  { id: 'moringa-powder', name: 'Moringa Leaf Powder', category: 'spices', group: 'Spice Powders', description: 'Shade-dried, finely milled moringa leaf powder rich in nutrients.', source: 'Theni, Madurai (TN)' },
   { id: 'coffee', name: 'Coffee Beans', category: 'spices', group: 'Tea & Coffee', description: 'Arabica and Robusta green beans from shade-grown high-altitude estates.', source: 'Chikmagalur, Coorg (KA)', image: u('photo-1509042239860-f550ce710b93') },
   { id: 'tea', name: 'Tea', category: 'spices', group: 'Tea & Coffee', description: 'CTC and orthodox leaf tea with bright liquor and refreshing aroma.', source: 'Nilgiris (TN), Munnar (KL)', image: u('photo-1564890369478-c89ca6d9cde9') },
 
@@ -529,6 +546,14 @@ export const CATALOG: CatalogItem[] = [
   { id: 'coco-peat', name: 'Coco Peat Blocks', category: 'cocopeat', group: 'Coco Peat', description: 'Triple-washed low-EC 5kg blocks, palletised for 40ft HC loading.', source: 'Pattukkottai, Pollachi (TN)', detailId: 'coir-pith' },
   { id: 'grow-bags', name: 'Coco Grow Bags', category: 'cocopeat', group: 'Coco Peat', description: 'Ready-to-plant UV-stabilised grow bags for greenhouse hydroponics.', source: 'Pattukkottai, Pollachi (TN)' },
 
+  // ---------------- Natural Products ----------------
+  { id: 'moringa-powder', name: 'Moringa Powder', category: 'natural-products', group: 'Natural Products', description: 'Shade-dried, finely milled moringa leaf powder rich in nutrients.', source: 'Theni, Madurai (TN)' },
+  { id: 'jaggery', name: 'Jaggery', category: 'natural-products', group: 'Natural Products', description: 'Traditional chemical-free sugarcane jaggery in blocks and powder form.', source: 'Erode, Pugalur (TN)' },
+
+  // ---------------- Processed Foods ----------------
+  { id: 'tamarind', name: 'Seedless Tamarind', category: 'processed-foods', group: 'Processed Foods', description: 'Deseeded, defibred tamarind pressed into vacuum-sealed slabs.', source: 'Dharmapuri, Krishnagiri (TN)', detailId: 'tamarind' },
+  { id: 'dehydrated-vegetables', name: 'Dehydrated Vegetables', category: 'processed-foods', group: 'Processed Foods', description: 'Dehydrated onion, garlic, drumstick and other vegetables in flakes and powder form, with long shelf life.', source: 'Tamil Nadu, Gujarat' },
+
   // ---------------- Bamboo Salt ----------------
   { id: 'bamboo-salt-crystal', name: 'Bamboo Salt (Crystal)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Traditionally roasted inside bamboo. Rich in naturally occurring minerals with a distinctive flavour.', source: 'Tamil Nadu', image: '/assets/bamboo-salt-crystal.jpg' },
   { id: 'bamboo-salt-powder', name: 'Bamboo Salt (Fine Powder)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Finely ground for easy use and smooth texture. Retains its natural mineral composition and unique taste.', source: 'Tamil Nadu', image: '/assets/bamboo-salt-powder.jpg' },
@@ -544,6 +569,8 @@ export const CATEGORY_SLUGS: Record<string, string> = {
   poultry: 'poultry',
   cocopeat: 'coco-peat',
   'bamboo-salt': 'bamboo-salt',
+  'natural-products': 'natural-products',
+  'processed-foods': 'processed-foods',
   all: 'all',
 };
 
