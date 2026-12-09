@@ -54,11 +54,11 @@ export const CATEGORIES: CategoryInfo[] = [
     itemCount: 0,
   },
   {
-    id: 'spices',
-    name: 'Spices & Plantation Products',
-    shortDesc: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea & coffee direct from origin.',
-    bannerImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
-    iconName: 'Flame',
+    id: 'bamboo-salt',
+    name: 'Bamboo Salt',
+    shortDesc: 'Traditionally roasted bamboo salt in crystal and fine powder forms, packed for retail and bulk buyers.',
+    bannerImage: '/assets/bamboo-salt-crystal.jpg',
+    iconName: 'Sparkles',
     itemCount: 0,
   },
   {
@@ -81,16 +81,16 @@ export const CATEGORIES: CategoryInfo[] = [
     id: 'cocopeat',
     name: 'Coco Peat',
     shortDesc: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai & Pollachi for global horticulture.',
-    bannerImage: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+    bannerImage: '/assets/cocopeat.jpg',
     iconName: 'Sprout',
     itemCount: 0,
   },
   {
-    id: 'bamboo-salt',
-    name: 'Bamboo Salt',
-    shortDesc: 'Traditionally roasted bamboo salt in crystal and fine powder forms, packed for retail and bulk buyers.',
-    bannerImage: 'https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=800&q=80',
-    iconName: 'Sparkles',
+    id: 'spices',
+    name: 'Spices & Plantation Products',
+    shortDesc: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea & coffee direct from origin.',
+    bannerImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    iconName: 'Flame',
     itemCount: 0,
   },
 ];
@@ -530,8 +530,8 @@ export const CATALOG: CatalogItem[] = [
   { id: 'grow-bags', name: 'Coco Grow Bags', category: 'cocopeat', group: 'Coco Peat', description: 'Ready-to-plant UV-stabilised grow bags for greenhouse hydroponics.', source: 'Pattukkottai, Pollachi (TN)' },
 
   // ---------------- Bamboo Salt ----------------
-  { id: 'bamboo-salt-crystal', name: 'Bamboo Salt (Crystal)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Sea salt packed in bamboo and slow-roasted, available as crystals for retail and bulk.', source: 'Tamil Nadu' },
-  { id: 'bamboo-salt-powder', name: 'Bamboo Salt (Fine Powder)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Finely milled roasted bamboo salt for culinary and wellness use, in jars or bulk packs.', source: 'Tamil Nadu' },
+  { id: 'bamboo-salt-crystal', name: 'Bamboo Salt (Crystal)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Traditionally roasted inside bamboo. Rich in naturally occurring minerals with a distinctive flavour.', source: 'Tamil Nadu', image: '/assets/bamboo-salt-crystal.jpg' },
+  { id: 'bamboo-salt-powder', name: 'Bamboo Salt (Fine Powder)', category: 'bamboo-salt', group: 'Bamboo Salt', description: 'Finely ground for easy use and smooth texture. Retains its natural mineral composition and unique taste.', source: 'Tamil Nadu', image: '/assets/bamboo-salt-powder.jpg' },
 ];
 
 /* URL slugs for category pages: /products/<slug> */

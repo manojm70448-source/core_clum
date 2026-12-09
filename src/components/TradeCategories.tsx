@@ -24,15 +24,15 @@ interface TradeCategoriesProps {
 
 export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, onSelectCategory }) => {
   const categories = [
-    { categoryId: 'vegetables', title: 'Farm Fresh Vegetables', description: 'Onions, shallots, drumsticks, tomatoes and root crops from trusted South Indian grower networks.', icon: Leaf, color: '#059669' },
-    { categoryId: 'fruits', title: 'Premium Fresh Fruits', description: 'Calibrated Cavendish bananas, mangoes, pomegranates and seasonal fruits packed under cold-chain protocols.', icon: Apple, color: '#ea580c' },
-    { categoryId: 'grains', title: 'Rice & Grains', description: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus wheat and maize for bulk trade.', icon: Wheat, color: '#ca8a04' },
-    { categoryId: 'spices', title: 'Spices & Plantation Products', description: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea and coffee.', icon: Flame, color: '#d97706' },
-    { categoryId: 'coconut', title: 'Coconut Products', description: 'Semi-husked and tender coconuts, copra, virgin and edible coconut oil from Pattukkottai.', icon: Droplets, color: '#0d9488' },
-    { categoryId: 'poultry', title: 'Poultry Products', description: 'Graded table eggs and country eggs from Namakkal, tray-packed for domestic and export markets.', icon: Egg, color: '#e11d48' },
-    { categoryId: 'cocopeat', title: 'Coco Peat', description: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai and Pollachi.', icon: Sprout, color: '#7c3aed' },
-    { categoryId: 'bamboo-salt', title: 'Bamboo Salt', description: 'Traditionally roasted bamboo salt in crystal and fine powder forms for retail and bulk buyers.', icon: Sparkles, color: '#0284c7' },
-  ].map((c, i) => ({
+    { categoryId: 'vegetables', video: '/assets/videos/vegetables.mp4', title: 'Farm Fresh Vegetables', description: 'Onions, shallots, drumsticks, tomatoes and root crops from trusted South Indian grower networks.', icon: Leaf, color: '#059669' },
+    { categoryId: 'fruits', video: '/assets/videos/fruits.mp4', title: 'Premium Fresh Fruits', description: 'Calibrated Cavendish bananas, mangoes, pomegranates and seasonal fruits packed under cold-chain protocols.', icon: Apple, color: '#ea580c' },
+    { categoryId: 'grains', video: '/assets/videos/grains.mp4', title: 'Rice & Grains', description: 'Ponni, Seeraga Samba, Sona Masoori and Basmati rice, plus wheat and maize for bulk trade.', icon: Wheat, color: '#ca8a04' },
+    { categoryId: 'bamboo-salt', image: '/assets/bamboo-salt-crystal.jpg', title: 'Bamboo Salt', description: 'Traditionally roasted bamboo salt in crystal and fine powder forms for retail and bulk buyers.', icon: Sparkles, color: '#0284c7' },
+    { categoryId: 'coconut', video: '/assets/videos/coconut.mp4', title: 'Coconut Products', description: 'Semi-husked and tender coconuts, copra, virgin and edible coconut oil from Pattukkottai.', icon: Droplets, color: '#0d9488' },
+    { categoryId: 'poultry', video: '/assets/videos/poultry.mp4', title: 'Poultry Products', description: 'Graded table eggs and country eggs from Namakkal, tray-packed for domestic and export markets.', icon: Egg, color: '#e11d48' },
+    { categoryId: 'cocopeat', video: '/assets/videos/cocopeat.mp4', title: 'Coco Peat', description: 'Triple-washed low-EC coco peat blocks and grow bags from Pattukkottai and Pollachi.', icon: Sprout, color: '#7c3aed' },
+    { categoryId: 'spices', video: '/assets/videos/spices.mp4', title: 'Spices & Plantation Products', description: 'Guntur chillies, Malabar pepper, Erode turmeric, cardamom, spice powders, tea and coffee.', icon: Flame, color: '#d97706' },
+  ].map((c: { categoryId: string; title: string; description: string; icon: typeof Leaf; color: string; video?: string; image?: string }, i) => ({
     ...c,
     id: i + 1,
     path: 'products',
@@ -63,26 +63,45 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, on
               <Card3D key={cat.id} maxTilt={8} perspective={900} className="h-full">
                 <div
                   onClick={() => (onSelectCategory ? onSelectCategory(cat.categoryId) : onNavigate(cat.path))}
-                  className="cursor-pointer rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-md hover:shadow-2xl hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between h-full group"
+                  className="cursor-pointer rounded-3xl overflow-hidden bg-white border border-slate-200/90 shadow-md hover:shadow-2xl hover:border-emerald-500/50 transition-all duration-300 flex flex-col h-full group"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div
-                        className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300"
-                        style={{
-                          backgroundColor: `${cat.color}15`,
-                          border: `1px solid ${cat.color}35`,
-                          color: cat.color,
-                        }}
-                      >
-                        <Icon className="w-7 h-7" />
-                      </div>
-
-                      <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
-                        <Package className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>{cat.count} Products</span>
-                      </div>
+                  {/* Media header: looping category video (or still image) */}
+                  <div className="relative h-44 sm:h-48 overflow-hidden bg-slate-900">
+                    {cat.video ? (
+                      <video
+                        src={cat.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : cat.image ? (
+                      <img
+                        src={cat.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : null}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-950/10 to-transparent" />
+                    <div
+                      className="absolute bottom-3 left-3 w-11 h-11 rounded-xl bg-white/95 flex items-center justify-center shadow-md"
+                      style={{ color: cat.color }}
+                    >
+                      <Icon className="w-5 h-5" />
                     </div>
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-slate-700 text-xs font-bold shadow-sm">
+                      <Package className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>{cat.count} Products</span>
+                    </div>
+                  </div>
+
+                  <div className="p-7 sm:p-8 pt-6 sm:pt-6 flex flex-col justify-between flex-1">
+                  <div>
 
                     <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-2.5 group-hover:text-emerald-700 transition-colors">
                       {cat.title}
@@ -101,6 +120,7 @@ export const TradeCategories: React.FC<TradeCategoriesProps> = ({ onNavigate, on
                     <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
                       FOB / CIF
                     </span>
+                  </div>
                   </div>
                 </div>
               </Card3D>

@@ -17,15 +17,22 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, headerSlot }) => {
     <section className="hero-section relative overflow-hidden bg-slate-950 min-h-[92vh] flex items-center pt-28 sm:pt-32 pb-16">
       {headerSlot}
 
-      {/* Hero Background Banner with subtle zoom */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transform scale-105 transition-transform duration-1000 ease-out"
-        style={{ backgroundImage: 'url("/assets/hero-banner.jpg")' }}
+      {/* Hero Background Video (banner image shows while it loads) */}
+      <video
+        src="/assets/videos/hero.mp4"
+        poster="/assets/hero-banner.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover scale-105"
       />
 
       {/* Modern Gradient Overlays for maximum legibility */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-emerald-950/70 z-0" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.15)_0%,_transparent_60%)] z-0" />
+      {/* Neutral dark scrim on the text side only, so the video shows in true colour */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-transparent z-0" />
 
       {/* Main Split Grid (Balanced 7/5 Grid) */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

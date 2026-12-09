@@ -49,11 +49,11 @@ const CATEGORY_META: Record<string, { label: string; icon: React.ElementType; co
   vegetables: { label: 'Farm Fresh Vegetables', icon: Leaf, color: '#059669' },
   fruits: { label: 'Premium Fresh Fruits', icon: Apple, color: '#ea580c' },
   grains: { label: 'Rice & Grains', icon: Wheat, color: '#ca8a04' },
-  spices: { label: 'Spices & Plantation', icon: Flame, color: '#d97706' },
+  'bamboo-salt': { label: 'Bamboo Salt', icon: Sparkles, color: '#0284c7' },
   coconut: { label: 'Coconut Products', icon: Droplets, color: '#0d9488' },
   poultry: { label: 'Poultry Products', icon: Egg, color: '#e11d48' },
   cocopeat: { label: 'Coco Peat', icon: Sprout, color: '#7c3aed' },
-  'bamboo-salt': { label: 'Bamboo Salt', icon: Sparkles, color: '#0284c7' },
+  spices: { label: 'Spices & Plantation', icon: Flame, color: '#d97706' },
 };
 
 /* Category page hero: [white word(s), green word(s)] + description */
@@ -78,7 +78,7 @@ const HERO_COPY: Record<string, string> = {
   coconut: 'Coconuts, copra and coconut oil from the coconut heartland of Pattukkottai \u2014 sourced directly from grove farmers and packed for domestic and export markets.',
   poultry: 'Clean, graded table eggs and country eggs from Namakkal\u2019s poultry belt, tray-packed and shipped with temperature control.',
   cocopeat: 'Triple-washed, low-EC coco peat blocks and grow bags from the coconut belts of Pattukkottai and Pollachi for horticulture buyers worldwide.',
-  'bamboo-salt': 'Traditionally roasted bamboo salt in crystal and fine powder forms, packed for retail, wellness and bulk buyers.',
+  'bamboo-salt': 'Traditionally roasted bamboo salt, available in crystal and fine powder forms with roasting options of up to 9 times. Available in retail, wellness, bulk and private-label packaging to meet diverse buyer requirements.',
 };
 
 /* Icon for the image-less product tile, per sub-section */
@@ -229,7 +229,9 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
       if (!map.has(key)) map.set(key, { category: p.category, group: p.group, items: [] });
       map.get(key)!.items.push(p);
     });
-    return Array.from(map.values());
+    // Order sections by the category order in CATEGORIES (catalogue order within each)
+    const rank = (id: string) => CATEGORIES.findIndex((c) => c.id === id);
+    return Array.from(map.values()).sort((x, y) => rank(x.category) - rank(y.category));
   }, [filtered]);
 
   const countFor = (id: string) => (id === 'all' ? CATALOG.length : CATALOG.filter((p) => p.category === id).length);
@@ -428,12 +430,14 @@ export const ProductsView: React.FC<ProductsViewProps> = ({ onNavigate, category
                   <div key={`${sec.category}-${sec.group}`}>
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-7">
                       <div>
-                        <span
-                          className="text-[11px] font-bold uppercase tracking-wider"
-                          style={{ color: meta.color }}
-                        >
-                          {meta.label}
-                        </span>
+                        {meta.label !== sec.group && (
+                          <span
+                            className="text-[11px] font-bold uppercase tracking-wider"
+                            style={{ color: meta.color }}
+                          >
+                            {meta.label}
+                          </span>
+                        )}
                         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
                           {sec.group}
                         </h2>

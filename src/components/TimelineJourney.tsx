@@ -8,7 +8,7 @@ const steps = [
     id: 1,
     label: 'Step 01',
     title: 'Farm-Level Sourcing',
-    body: 'We partner directly with farmers across South India — from the hills of Nilgiris to the fertile plains of Pattukkottai and Guntur — ensuring premium quality at origin.',
+    body: 'Sourcing quality agricultural products directly from farms based on buyer requirements.',
     image: 'https://images.pexels.com/photos/265216/pexels-photo-265216.jpeg?auto=compress&cs=tinysrgb&w=800',
     imageAlt: 'Farmers harvesting fresh produce',
   },
@@ -16,23 +16,23 @@ const steps = [
     id: 2,
     label: 'Step 02',
     title: 'Quality Inspection & Grading',
-    body: 'Every batch goes through multi-point phytosanitary checks and strict grading standards before it leaves the packing shed — guaranteeing consistency with every shipment.',
+    body: 'Product inspection, grading, quality checks and phytosanitary requirements.',
     image: 'https://images.pexels.com/photos/4110256/pexels-photo-4110256.jpeg?auto=compress&cs=tinysrgb&w=800',
     imageAlt: 'Quality inspection of agricultural commodities',
   },
   {
     id: 3,
     label: 'Step 03',
-    title: 'Logistics & Cold Chain',
-    body: 'Temperature-controlled storage and refrigerated container logistics ensure that every product reaches the port as fresh as the day it was harvested.',
+    title: 'Processing & Export Packaging',
+    body: 'Product handling, preparation and export-standard packaging.',
     image: 'https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg?auto=compress&cs=tinysrgb&w=800',
-    imageAlt: 'Logistics and freight shipping',
+    imageAlt: 'Products being prepared and packed for export',
   },
   {
     id: 4,
     label: 'Step 04',
-    title: 'Global Export & Delivery',
-    body: 'We export to 50+ countries worldwide, handling all customs clearance, DGFT compliance and documentation for seamless, on-time discharge.',
+    title: 'Global Shipment & Delivery',
+    body: 'Coordinating international shipments to deliver products to global markets.',
     image: 'https://images.pexels.com/photos/1427107/pexels-photo-1427107.jpeg?auto=compress&cs=tinysrgb&w=800',
     imageAlt: 'Cargo ship at port for global export',
   },
@@ -67,10 +67,10 @@ export const TimelineJourney: React.FC = () => {
             How We Deliver
           </span>
           <h2 className="tl-title text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-            Our End-to-End Trade Journey
+            Our End-to-End Supply Journey
           </h2>
           <p className="tl-subtitle text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mt-2 font-normal leading-relaxed">
-            From farm to freight — a transparent, quality-driven methodology built for global trade.
+            From farm sourcing to global delivery — quality-driven agricultural trade.
           </p>
         </div>
 
