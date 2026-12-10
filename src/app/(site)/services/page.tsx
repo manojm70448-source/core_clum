@@ -1,13 +1,20 @@
-import type { Metadata } from 'next';
 import { ServicesRoute } from '@/components/SiteRoutes';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Sourcing & Export Services',
   description:
-    'Farm-level sourcing, quality grading, cold-chain packing, export documentation and container shipping from South India to global ports.',
-  alternates: { canonical: '/services' },
-};
+    'Agri sourcing, quality inspection, processing & packing, domestic supply, freight coordination and international export, plus custom sourcing, private label supply and end-to-end export support.',
+  path: '/services',
+  keywords: ['agri sourcing services', 'quality inspection', 'private label supply', 'custom packaging', 'freight coordination', 'end-to-end export support'],
+});
 
 export default function ServicesPage() {
-  return <ServicesRoute />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Services', path: '/services' }])} />
+      <ServicesRoute />
+    </>
+  );
 }

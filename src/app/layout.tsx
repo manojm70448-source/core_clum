@@ -1,43 +1,64 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { JsonLd } from '@/components/JsonLd';
+import { OG_IMAGE, SITE_NAME, SITE_URL, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://coreandculm.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "CORE & CULM™ – Nature's Strength. Global Reach.",
+    default: "CORE & CULM™ – Agricultural Sourcing | Domestic & International Supply",
     template: '%s | CORE & CULM™',
   },
   description:
-    'CORE & CULM connects trusted South Indian producers to global markets. Export-grade semi-husked coconuts, shallots, world-class spices, fresh drumsticks, and coir products. Proprietor & Exporter: Prabhakaran. Pattukkottai, Tamil Nadu.',
+    'CORE & CULM, Pattukkottai, Tamil Nadu: agricultural sourcing and export of vegetables, fruits, rice, spices, coconut products, coco peat, bamboo salt, natural products and processed foods to domestic and international buyers.',
+  applicationName: SITE_NAME,
   keywords: [
     'CORE & CULM',
     'Core and Culm',
-    'Prabhakaran exporter',
-    'Pattukkottai coconuts export',
-    'semi husked coconuts export India',
-    'shallots export Tamil Nadu',
-    'spices export South India',
-    'farm to freight',
-    'certified agricultural exporter India',
+    'agricultural exporter India',
+    'agri sourcing Tamil Nadu',
+    'Pattukkottai coconut exporter',
+    'spices exporter South India',
+    'coco peat exporter India',
+    'bamboo salt supplier',
+    'moringa powder exporter',
+    'jaggery exporter',
+    'seedless tamarind exporter',
+    'dehydrated vegetables supplier',
+    'private label food supply India',
   ],
-  authors: [{ name: 'Prabhakaran (Core & Culm)' }],
+  authors: [{ name: 'Prabhakaran', url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: 'Agriculture & Food Export',
+  alternates: { canonical: '/' },
+  icons: { icon: '/assets/logo_icon.png', apple: '/assets/logo_icon.png' },
   openGraph: {
-    title: "CORE & CULM™ – Nature's Strength. Global Reach.",
+    title: "CORE & CULM™ – Agricultural Sourcing | Domestic & International Supply",
     description:
-      'From Nature to the World. Certified South Indian agricultural trade and global exports by Prabhakaran. Pattukkottai, Tamil Nadu.',
-    url: 'https://coreandculm.com/',
-    siteName: 'CORE & CULM',
-    images: [
-      {
-        url: '/images/brand_banner.png',
-        width: 1200,
-        height: 630,
-        alt: 'CORE & CULM Global Exports',
-      },
-    ],
-    locale: 'en_US',
+      'From Nature to the World. Agricultural sourcing, processing, packing and export from Pattukkottai, Tamil Nadu.',
+    url: '/',
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
+    locale: 'en_IN',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: "CORE & CULM™ – Agricultural Sourcing | Domestic & International Supply",
+    description: 'Agricultural sourcing and export from Pattukkottai, Tamil Nadu, India.',
+    images: [OG_IMAGE.url],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  formatDetection: { telephone: true, email: true, address: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#059669',
 };
 
 export default function RootLayout({
@@ -47,10 +68,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/assets/logo_icon.png" type="image/png" />
-      </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-brand-500 selection:text-white">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}
       </body>
     </html>

@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { CATEGORY_SLUGS } from '@/data/siteData';
-
-const BASE = 'https://coreandculm.com';
+import { SITE_URL as BASE } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pages = ['', '/about', '/services', '/products', '/contact'];
-  const categories = Object.values(CATEGORY_SLUGS).map((slug) => `/products/${slug}`);
+  // 'all' duplicates /products, so it is left out.
+  const categories = Object.values(CATEGORY_SLUGS)
+    .filter((slug) => slug !== 'all')
+    .map((slug) => `/products/${slug}`);
   return [...pages, ...categories].map((path) => ({
     url: `${BASE}${path}`,
     lastModified: now,
